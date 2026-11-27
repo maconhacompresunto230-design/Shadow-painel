@@ -3,14 +3,14 @@ local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
 Lighting.Technology = Enum.Technology.Voxel
-Lighting.Ambient = Color3.fromRGB(200, 195, 185)
+Lighting.Ambient = Color3.fromRGB(195, 195, 195)
 Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
 
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
 
-local ALTURA = 60
+local ALTURA = 80
 local RAIO_GRADE = 240
 local ESPACO = 4
 
@@ -18,7 +18,7 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 1.80,
+        BRILHO_SOL = 1.50,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -37,158 +37,6 @@ local MAP_CONFIG = {
     },
 
     ["Biolab"] = {
-        BRILHO_SOL = 2.10,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = true
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Factory"] = {
-        BRILHO_SOL = 3,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = true
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Hospital 3"] = {
-        BRILHO_SOL = 1.80,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Hotel 2"] = {
-        BRILHO_SOL = 3,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["House 2"] = {
-        BRILHO_SOL = 1.50,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Mansion 2"] = {
-        BRILHO_SOL = 1.50,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Mil Base"] = {
-        BRILHO_SOL = 3,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = true
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Office 3"] = {
-        BRILHO_SOL = 2.10,
-
-        LIGHTS = function()
-            local FORCA_LUZ = 0.5
-
-            for _, obj in ipairs(workspace:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Police Station"] = {
         BRILHO_SOL = 2,
 
         LIGHTS = function()
@@ -207,11 +55,163 @@ local MAP_CONFIG = {
         end,
     },
 
-    ["Research Facility"] = {
-        BRILHO_SOL = 2.10,
+    ["Factory"] = {
+        BRILHO_SOL = 2.80,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Hospital 3"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Hotel 2"] = {
+        BRILHO_SOL = 2.50,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["House 2"] = {
+        BRILHO_SOL = 1.60,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Mansion 2"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Mil Base"] = {
+        BRILHO_SOL = 2.80,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.5
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Office 3"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Police Station"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Research Facility"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function()
+            local FORCA_LUZ = 0.4
 
             for _, obj in ipairs(workspace:GetDescendants()) do
                 if obj:IsA("Light") then
