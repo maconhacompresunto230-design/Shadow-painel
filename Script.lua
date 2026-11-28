@@ -2,10 +2,6 @@ local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
-Lighting.Technology = Enum.Technology.Voxel
-Lighting.Ambient = Color3.fromRGB(195, 195, 195)
-Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
-
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
@@ -18,7 +14,7 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -40,7 +36,7 @@ local MAP_CONFIG = {
         BRILHO_SOL = 2,
 
         LIGHTS = function()
-            local FORCA_LUZ = 0.4
+            local FORCA_LUZ = 0.5
 
             for _, obj in ipairs(workspace:GetDescendants()) do
                 if obj:IsA("Light") then
@@ -56,7 +52,7 @@ local MAP_CONFIG = {
     },
 
     ["Factory"] = {
-        BRILHO_SOL = 3,
+        BRILHO_SOL = 2,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -85,7 +81,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = true
+                        obj.Enabled = false
                         obj.Brightness = FORCA_LUZ
                     end
                 end
@@ -94,7 +90,7 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 2.10,
+        BRILHO_SOL = 2,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -113,7 +109,7 @@ local MAP_CONFIG = {
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -142,7 +138,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = false
+                        obj.Enabled = true
                         obj.Brightness = FORCA_LUZ
                     end
                 end
@@ -151,7 +147,7 @@ local MAP_CONFIG = {
     },
 
     ["Mil Base"] = {
-        BRILHO_SOL = 3,
+        BRILHO_SOL = 2,
 
         LIGHTS = function()
             local FORCA_LUZ = 0.5
@@ -161,7 +157,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = false
+                        obj.Enabled = true
                         obj.Brightness = FORCA_LUZ
                     end
                 end
@@ -218,7 +214,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = false
+                        obj.Enabled = true
                         obj.Brightness = FORCA_LUZ
                     end
                 end
