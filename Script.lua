@@ -18,7 +18,7 @@ local MAP_CONFIG = {
     },
 
     ["Biolab"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 2.02,
         FORCA_LUZ = 0.5,
     },
 
@@ -33,7 +33,7 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.60,
         FORCA_LUZ = 0.5,
     },
 
@@ -63,7 +63,7 @@ local MAP_CONFIG = {
     },
 
     ["Research Facility"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 2.02,
         FORCA_LUZ = 0.5,
     },
 
