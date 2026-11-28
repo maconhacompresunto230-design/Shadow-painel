@@ -15,17 +15,17 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1.60,
         FORCA_LUZ = 0.5,
     },
 
     ["Biolab"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.80,
         FORCA_LUZ = 0.5,
     },
 
     ["Factory"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.80,
         FORCA_LUZ = 0.5,
     },
 
@@ -35,42 +35,42 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.60,
         FORCA_LUZ = 0.5,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.40,
         FORCA_LUZ = 0.5,
     },
 
     ["Mansion 2"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
     ["Mil Base"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.80,
         FORCA_LUZ = 0.5,
     },
 
     ["Office 3"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.70,
         FORCA_LUZ = 0.5,
     },
 
     ["Police Station"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.60,
         FORCA_LUZ = 0.5,
     },
 
     ["Research Facility"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.90,
         FORCA_LUZ = 0.5,
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.40,
         FORCA_LUZ = 0.5,
     },
 }
