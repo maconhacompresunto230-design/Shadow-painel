@@ -35,7 +35,7 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.30,
+        BRILHO_SOL = 1.20,
         FORCA_LUZ = 0.5,
     },
 
@@ -45,7 +45,7 @@ local MAP_CONFIG = {
     },
 
     ["Mansion 2"] = {
-        BRILHO_SOL = 1.80,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
@@ -55,7 +55,7 @@ local MAP_CONFIG = {
     },
 
     ["Office 3"] = {
-        BRILHO_SOL = 1.80,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
@@ -70,7 +70,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.20,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 }
