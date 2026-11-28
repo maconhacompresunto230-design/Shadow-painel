@@ -138,7 +138,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = true
+                        obj.Enabled = false
                         obj.Brightness = FORCA_LUZ
                     end
                 end
@@ -157,7 +157,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = true
+                        obj.Enabled = false
                         obj.Brightness = FORCA_LUZ
                     end
                 end
@@ -214,7 +214,7 @@ local MAP_CONFIG = {
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = true
+                        obj.Enabled = false
                         obj.Brightness = FORCA_LUZ
                     end
                 end
