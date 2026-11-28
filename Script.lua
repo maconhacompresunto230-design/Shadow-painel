@@ -2,6 +2,8 @@ local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
+Lighting.Technology = Enum.Technology.Voxel
+
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
@@ -14,62 +16,62 @@ local HORARIO = 14
 local MAP_CONFIG = {
     ["Bank 2"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Biolab"] = {
-        BRILHO_SOL = 2.02,
-        FORCA_LUZ = 0.5,
+        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.4,
     },
 
     ["Factory"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Hospital 3"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Hotel 2"] = {
         BRILHO_SOL = 1.60,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["House 2"] = {
         BRILHO_SOL = 1.60,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Mansion 2"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Mil Base"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Office 3"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Police Station"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 
     ["Research Facility"] = {
-        BRILHO_SOL = 2.02,
-        FORCA_LUZ = 0.5,
+        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.4,
     },
 
     ["Workplace"] = {
         BRILHO_SOL = 1.20,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
     },
 }
 
