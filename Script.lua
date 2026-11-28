@@ -15,63 +15,63 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.50,
+        FORCA_LUZ = 0.5,
     },
 
     ["Biolab"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Factory"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Hospital 3"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.50,
+        FORCA_LUZ = 0.5,
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.60,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.5,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.60,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1,
+        FORCA_LUZ = 0.5,
     },
 
     ["Mansion 2"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1,
+        FORCA_LUZ = 0.5,
     },
 
     ["Mil Base"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Office 3"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Police Station"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Research Facility"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
+        FORCA_LUZ = 0.5,
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.20,
-        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1,
+        FORCA_LUZ = 0.5,
     },
 }
 
@@ -127,7 +127,7 @@ local function applyMapConfig(mapName)
             if cfg.FORCA_LUZ <= 0 then
                 obj.Enabled = false
             else
-                obj.Enabled = false
+                obj.Enabled = true
                 obj.Brightness = cfg.FORCA_LUZ
             end
         end
