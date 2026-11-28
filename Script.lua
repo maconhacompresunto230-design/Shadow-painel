@@ -35,12 +35,12 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1.30,
         FORCA_LUZ = 0.5,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.60,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
