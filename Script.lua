@@ -4,6 +4,9 @@ local Workspace = game:GetService("Workspace")
 
 Lighting.Technology = Enum.Technology.Voxel
 
+Lighting.Ambient = Color3.fromRGB(195, 195, 195)
+Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
+
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
@@ -30,17 +33,17 @@ local MAP_CONFIG = {
     },
 
     ["Hospital 3"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.40,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.40,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
@@ -60,7 +63,7 @@ local MAP_CONFIG = {
     },
 
     ["Police Station"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
     },
 
@@ -70,7 +73,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.10,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 }
@@ -127,7 +130,7 @@ local function applyMapConfig(mapName)
             if cfg.FORCA_LUZ <= 0 then
                 obj.Enabled = false
             else
-                obj.Enabled = true
+                obj.Enabled = false
                 obj.Brightness = cfg.FORCA_LUZ
             end
         end
