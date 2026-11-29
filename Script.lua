@@ -15,7 +15,7 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
     },
 
@@ -35,12 +35,12 @@ local MAP_CONFIG = {
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.20,
+        BRILHO_SOL = 1.40,
         FORCA_LUZ = 0.5,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1.40,
         FORCA_LUZ = 0.5,
     },
 
@@ -60,7 +60,7 @@ local MAP_CONFIG = {
     },
 
     ["Police Station"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
     },
 
@@ -70,7 +70,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1.10,
         FORCA_LUZ = 0.5,
     },
 }
@@ -127,7 +127,7 @@ local function applyMapConfig(mapName)
             if cfg.FORCA_LUZ <= 0 then
                 obj.Enabled = false
             else
-                obj.Enabled = false
+                obj.Enabled = true
                 obj.Brightness = cfg.FORCA_LUZ
             end
         end
