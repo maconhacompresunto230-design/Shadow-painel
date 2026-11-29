@@ -14,180 +14,311 @@ local ESPACO = 4
 local HORARIO = 14
 
 local MAP_CONFIG = {
-    ["Bank 2"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+["Bank 2"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
 
-    ["Biolab"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
 
-    ["Factory"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+["Biolab"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
 
-    ["Hospital 3"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = true
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
 
-    ["Hotel 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
-    },
+["Factory"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
 
-    ["House 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
 
-    ["Mansion 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
-    },
+["Hospital 3"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
 
-    ["Mil Base"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = true
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
 
-    ["Office 3"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
-    },
+["Hotel 2"] = {
+BRILHO_SOL = 1.50,
+FORCA_LUZ = 0.5,
 
-    ["Police Station"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = true
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
 
-    ["Research Facility"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-    },
+["House 2"] = {
+BRILHO_SOL = 1.50,
+FORCA_LUZ = 0.5,
 
-    ["Workplace"] = {
-        BRILHO_SOL = 1.20,
-        FORCA_LUZ = 0.5,
-    },
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Mansion 2"] = {
+BRILHO_SOL = 1.50,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Mil Base"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Office 3"] = {
+BRILHO_SOL = 1.50,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = true
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Police Station"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Research Facility"] = {
+BRILHO_SOL = 2,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = true
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
+}
+
+["Workplace"] = {
+BRILHO_SOL = 1.20,
+FORCA_LUZ = 0.5,
+
+for _, obj in ipairs(Workspace:GetDescendants()) do
+ if obj:IsA("Light") then
+ if cfg.FORCA_LUZ <= 0 then
+ obj.Enabled = false
+ else
+ obj.Enabled = false
+ obj.Brightness = cfg.FORCA_LUZ
+ end
+ end
+ end},
 }
 
 local MAP_KEYWORDS = {
-    ["Bank 2"] = {"bank"},
-    ["Biolab"] = {"biolab", "bio_lab", "bio lab", "lab"},
-    ["Factory"] = {"factory"},
-    ["Hospital 3"] = {"hospital"},
-    ["Hotel 2"] = {"hotel"},
-    ["House 2"] = {"house"},
-    ["Mansion 2"] = {"mansion"},
-    ["Mil Base"] = {"milbase", "mil_base", "mil base", "military"},
-    ["Office 3"] = {"office"},
-    ["Police Station"] = {"police"},
-    ["Research Facility"] = {"research"},
-    ["Workplace"] = {"workplace", "work place"},
+["Bank 2"] = {"bank"},
+["Biolab"] = {"biolab", "bio_lab", "bio lab", "lab"},
+["Factory"] = {"factory"},
+["Hospital 3"] = {"hospital"},
+["Hotel 2"] = {"hotel"},
+["House 2"] = {"house"},
+["Mansion 2"] = {"mansion"},
+["Mil Base"] = {"milbase", "mil_base", "mil base", "military"},
+["Office 3"] = {"office"},
+["Police Station"] = {"police"},
+["Research Facility"] = {"research"},
+["Workplace"] = {"workplace", "work place"},
 }
 
 local function getMapInstance()
-    for _, obj in ipairs(Workspace:GetChildren()) do
-        local curr = obj
+for _, obj in ipairs(Workspace:GetChildren()) do
+local curr = obj
 
-        while curr and curr ~= Workspace do
-            local n = curr.Name:lower()
+while curr and curr ~= Workspace do
+local n = curr.Name:lower()
 
-            for mapName, keywords in pairs(MAP_KEYWORDS) do
-                for _, kw in ipairs(keywords) do
-                    if n == kw or n:find(kw, 1, true) then
-                        return curr, mapName
-                    end
-                end
-            end
+for mapName, keywords in pairs(MAP_KEYWORDS) do
+for _, kw in ipairs(keywords) do
+if n == kw or n:find(kw, 1, true) then
+return curr, mapName
+end
+end
+end
 
-            curr = curr.Parent
-        end
-    end
+curr = curr.Parent
+end
+end
 
-    return nil, nil
+return nil, nil
 end
 
 local currentMap = nil
 local currentMapInstance = nil
 
 local function applyMapConfig(mapName)
-    local cfg = MAP_CONFIG[mapName]
-    if not cfg then return end
+local cfg = MAP_CONFIG[mapName]
+if not cfg then return end
 
-    Lighting.Brightness = cfg.BRILHO_SOL
-    Lighting.ClockTime = HORARIO
+Lighting.Brightness = cfg.BRILHO_SOL
+Lighting.ClockTime = HORARIO
 
-    for _, obj in ipairs(Workspace:GetDescendants()) do
-        if obj:IsA("Light") then
-            if cfg.FORCA_LUZ <= 0 then
-                obj.Enabled = false
-            else
-                obj.Enabled = false
-                obj.Brightness = cfg.FORCA_LUZ
-            end
-        end
-    end
+for _, obj in ipairs(Workspace:GetDescendants()) do
+if obj:IsA("Light") then
+if cfg.FORCA_LUZ <= 0 then
+obj.Enabled = false
+else
+obj.Enabled = false
+obj.Brightness = cfg.FORCA_LUZ
+end
+end
+end
 end
 
 local function checkAndApply(force)
-    local inst, mapName = getMapInstance()
+local inst, mapName = getMapInstance()
 
-    if not inst then return end
+if not inst then return end
 
-    if inst ~= currentMapInstance or force then
-        currentMapInstance = inst
-        currentMap = mapName
+if inst ~= currentMapInstance or force then
+currentMapInstance = inst
+currentMap = mapName
 
-        applyMapConfig(mapName)
-    end
+applyMapConfig(mapName)
+end
 end
 
 checkAndApply(true)
 
 task.spawn(function()
-    while true do
-        task.wait(3)
-        checkAndApply(false)
-    end
+while true do
+task.wait(3)
+checkAndApply(false)
+end
 end)
 
 local function applyCeilingShadows()
-    local params = RaycastParams.new()
-    params.FilterDescendantsInstances = {character}
-    params.FilterType = Enum.RaycastFilterType.Exclude
+local params = RaycastParams.new()
+params.FilterDescendantsInstances = {character}
+params.FilterType = Enum.RaycastFilterType.Exclude
 
-    local origemBase = hrp.Position
-    local direcao = Vector3.new(0, 10, 0)
+local origemBase = hrp.Position
+local direcao = Vector3.new(0, 10, 0)
 
-    local tetosEncontrados = {}
-    local count = 0
+local tetosEncontrados = {}
+local count = 0
 
-    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = origemBase + Vector3.new(x, 0, z)
-            local result = Workspace:Raycast(origem, direcao, params)
+for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+local origem = origemBase + Vector3.new(x, 0, z)
+local result = Workspace:Raycast(origem, direcao, params)
 
-            if result and result.Instance:IsA("BasePart") then
-                local teto = result.Instance
+if result and result.Instance:IsA("BasePart") then
+local teto = result.Instance
 
-                if not tetosEncontrados[teto] then
-                    tetosEncontrados[teto] = true
-                    teto.CastShadow = false
-                end
-            end
+if not tetosEncontrados[teto] then
+tetosEncontrados[teto] = true
+teto.CastShadow = false
+end
+end
 
-            count += 1
+count += 1
 
-            if count % 1000 == 0 then
-                task.wait()
-            end
-        end
-    end
+if count % 1000 == 0 then
+task.wait()
+end
+end
+end
 end
 
 task.spawn(applyCeilingShadows)
