@@ -4,9 +4,6 @@ local Workspace = game:GetService("Workspace")
 
 Lighting.Technology = Enum.Technology.Voxel
 
-Lighting.Ambient = Color3.fromRGB(195, 195, 195)
-Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
-
 local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
