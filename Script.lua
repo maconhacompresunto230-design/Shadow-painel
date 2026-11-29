@@ -70,7 +70,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1.20,
         FORCA_LUZ = 0.5,
     },
 }
@@ -162,7 +162,7 @@ local function applyCeilingShadows()
     params.FilterType = Enum.RaycastFilterType.Exclude
 
     local origemBase = hrp.Position
-    local direcao = Vector3.new(0, ALTURA, 0)
+    local direcao = Vector3.new(0, 10, 0)
 
     local tetosEncontrados = {}
     local count = 0
