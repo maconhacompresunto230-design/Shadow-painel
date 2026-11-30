@@ -131,14 +131,6 @@ local function applyMapLights(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
 
-    for _, obj in ipairs(Workspace:GetDescendants()) do
-        if obj:IsA("Light") then
-            obj.Enabled = cfg.FORCA_LUZ > 0 and cfg.LIGHTS_ENABLED
-            obj.Brightness = cfg.FORCA_LUZ
-        end
-    end
-end
-
 local function applyMapConfig(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
