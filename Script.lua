@@ -45,13 +45,13 @@ local MAP_CONFIG = {
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
 
     ["Mansion 2"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
@@ -81,7 +81,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.10,
+        BRILHO_SOL = 1,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
@@ -130,6 +130,14 @@ local currentMapInstance = nil
 local function applyMapLights(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("Light") then
+            obj.Enabled = cfg.FORCA_LUZ > 0 and cfg.LIGHTS_ENABLED
+            obj.Brightness = cfg.FORCA_LUZ
+        end
+    end
+end
 
 local function applyMapConfig(mapName)
     local cfg = MAP_CONFIG[mapName]
