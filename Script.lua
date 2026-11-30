@@ -8,8 +8,13 @@ local player = Players.LocalPlayer
 local character = player.Character or player.CharacterAdded:Wait()
 local hrp = character:WaitForChild("HumanoidRootPart")
 
-local ALTURA = 40
-local RAIO_GRADE = 1000
+player.CharacterAdded:Connect(function(newCharacter)
+    character = newCharacter
+    hrp = newCharacter:WaitForChild("HumanoidRootPart")
+end)
+
+local ALTURA = 60
+local RAIO_GRADE = 240
 local ESPACO = 4
 local HORARIO = 14
 
@@ -28,13 +33,13 @@ local MAP_CONFIG = {
 
     ["Factory"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.3,
         LIGHTS_ENABLED = true,
     },
 
     ["Hospital 3"] = {
         BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
 
@@ -46,25 +51,25 @@ local MAP_CONFIG = {
 
     ["House 2"] = {
         BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = true,
     },
 
     ["Mansion 2"] = {
         BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
 
     ["Mil Base"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.3,
         LIGHTS_ENABLED = true,
     },
 
     ["Office 3"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
 
@@ -76,13 +81,13 @@ local MAP_CONFIG = {
 
     ["Research Facility"] = {
         BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = true,
     },
 
     ["Workplace"] = {
         BRILHO_SOL = 1,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
 }
@@ -126,6 +131,7 @@ end
 
 local currentMap = nil
 local currentMapInstance = nil
+local ceilingScanId = 0
 
 local function applyMapLights(mapName)
     local cfg = MAP_CONFIG[mapName]
@@ -139,6 +145,64 @@ local function applyMapLights(mapName)
     end
 end
 
+local function applyCeilingShadows()
+    ceilingScanId += 1
+    local scanId = ceilingScanId
+
+    local params = RaycastParams.new()
+    params.FilterType = Enum.RaycastFilterType.Exclude
+
+    local origemBase = hrp.Position
+    local count = 0
+
+    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+            if scanId ~= ceilingScanId then
+                return
+            end
+
+            local origem = origemBase + Vector3.new(x, 0, z)
+            local limiteY = origem.Y + ALTURA
+
+            local excluidos = {character}
+            params.FilterDescendantsInstances = excluidos
+
+            for tetoIndex = 1, 2 do
+                local resultado = Workspace:Raycast(
+                    origem,
+                    Vector3.new(0, limiteY - origem.Y, 0),
+                    params
+                )
+
+                if not resultado then
+                    break
+                end
+
+                local teto = resultado.Instance
+
+                if teto:IsA("BasePart") then
+                    teto.CastShadow = false
+                end
+
+                table.insert(excluidos, teto)
+                params.FilterDescendantsInstances = excluidos
+
+                origem = resultado.Position + Vector3.new(0, 0.05, 0)
+
+                if origem.Y >= limiteY then
+                    break
+                end
+            end
+
+            count += 1
+
+            if count % 500 == 0 then
+                task.wait()
+            end
+        end
+    end
+end
+
 local function applyMapConfig(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
@@ -147,6 +211,8 @@ local function applyMapConfig(mapName)
     Lighting.ClockTime = HORARIO
 
     applyMapLights(mapName)
+
+    task.spawn(applyCeilingShadows)
 end
 
 local function checkAndApply(force)
@@ -170,39 +236,3 @@ task.spawn(function()
         checkAndApply(false)
     end
 end)
-
-local function applyCeilingShadows()
-    local params = RaycastParams.new()
-    params.FilterDescendantsInstances = {character}
-    params.FilterType = Enum.RaycastFilterType.Exclude
-
-    local origemBase = hrp.Position
-    local direcao = Vector3.new(0, ALTURA, 0)
-
-    local tetosEncontrados = {}
-    local count = 0
-
-    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = origemBase + Vector3.new(x, 0, z)
-            local result = Workspace:Raycast(origem, direcao, params)
-
-            if result and result.Instance:IsA("BasePart") then
-                local teto = result.Instance
-
-                if not tetosEncontrados[teto] then
-                    tetosEncontrados[teto] = true
-                    teto.CastShadow = false
-                end
-            end
-
-            count += 1
-
-            if count % 1000 == 0 then
-                task.wait()
-            end
-        end
-    end
-end
-
-task.spawn(applyCeilingShadows)
