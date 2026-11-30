@@ -13,8 +13,8 @@ player.CharacterAdded:Connect(function(newCharacter)
     hrp = newCharacter:WaitForChild("HumanoidRootPart")
 end)
 
-local ALTURA = 60
-local RAIO_GRADE = 240
+local ALTURA = 40
+local RAIO_GRADE = 1000
 local ESPACO = 4
 local HORARIO = 14
 
@@ -40,7 +40,7 @@ local MAP_CONFIG = {
     ["Hospital 3"] = {
         BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
+        LIGHTS_ENABLED = true,
     },
 
     ["Hotel 2"] = {
@@ -52,7 +52,7 @@ local MAP_CONFIG = {
     ["House 2"] = {
         BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
+        LIGHTS_ENABLED = false,
     },
 
     ["Mansion 2"] = {
@@ -70,13 +70,13 @@ local MAP_CONFIG = {
     ["Office 3"] = {
         BRILHO_SOL = 2,
         FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
+        LIGHTS_ENABLED = true,
     },
 
     ["Police Station"] = {
         BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
-        LIGHTS_ENABLED = true,
+        LIGHTS_ENABLED = false,
     },
 
     ["Research Facility"] = {
@@ -86,7 +86,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1,
+        BRILHO_SOL = 1.10,
         FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
