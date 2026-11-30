@@ -27,9 +27,9 @@ local MAP_CONFIG = {
     },
 
     ["Factory"] = {
-        BRILHO_SOL = 2.50,
-        FORCA_LUZ = 0.2,
-        LIGHTS_ENABLED = true,
+        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.5,
+        LIGHTS_ENABLED = false,
     },
 
     ["Hospital 3"] = {
@@ -40,12 +40,12 @@ local MAP_CONFIG = {
 
     ["Hotel 2"] = {
         BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.5,
+        FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = true,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.40,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
@@ -58,8 +58,8 @@ local MAP_CONFIG = {
 
     ["Mil Base"] = {
         BRILHO_SOL = 2.50,
-        FORCA_LUZ = 0.2,
-        LIGHTS_ENABLED = true,
+        FORCA_LUZ = 0.5,
+        LIGHTS_ENABLED = false,
     },
 
     ["Office 3"] = {
@@ -81,7 +81,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.20,
+        BRILHO_SOL = 1.10,
         FORCA_LUZ = 0.4,
         LIGHTS_ENABLED = false,
     },
