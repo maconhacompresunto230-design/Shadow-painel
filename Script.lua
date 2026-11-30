@@ -15,9 +15,9 @@ local HORARIO = 14
 
 local MAP_CONFIG = {
     ["Bank 2"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
-        LIGHTS_ENABLED = false,
+        LIGHTS_ENABLED = true,
     },
 
     ["Biolab"] = {
@@ -33,25 +33,25 @@ local MAP_CONFIG = {
     },
 
     ["Hospital 3"] = {
-        BRILHO_SOL = 2,
+        BRILHO_SOL = 1.50,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = true,
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = true,
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
 
     ["Mansion 2"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 1,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
@@ -63,7 +63,7 @@ local MAP_CONFIG = {
     },
 
     ["Office 3"] = {
-        BRILHO_SOL = 1.50,
+        BRILHO_SOL = 2,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = true,
     },
@@ -81,7 +81,7 @@ local MAP_CONFIG = {
     },
 
     ["Workplace"] = {
-        BRILHO_SOL = 1.20,
+        BRILHO_SOL = 1.10,
         FORCA_LUZ = 0.5,
         LIGHTS_ENABLED = false,
     },
@@ -127,12 +127,27 @@ end
 local currentMap = nil
 local currentMapInstance = nil
 
+local function applyMapLights(mapName)
+    local cfg = MAP_CONFIG[mapName]
+    if not cfg then return end
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("Light") then
+            obj.Enabled = cfg.FORCA_LUZ > 0 and cfg.LIGHTS_ENABLED
+            obj.Brightness = cfg.FORCA_LUZ
+        end
+    end
+end
+
 local function applyMapConfig(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
 
     Lighting.Brightness = cfg.BRILHO_SOL
     Lighting.ClockTime = HORARIO
+
+    applyMapLights(mapName)
+end
 
 local function checkAndApply(force)
     local inst, mapName = getMapInstance()
@@ -162,7 +177,7 @@ local function applyCeilingShadows()
     params.FilterType = Enum.RaycastFilterType.Exclude
 
     local origemBase = hrp.Position
-    local direcao = Vector3.new(0, 10, 0)
+    local direcao = Vector3.new(0, ALTURA, 0)
 
     local tetosEncontrados = {}
     local count = 0
