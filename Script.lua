@@ -1,90 +1,28 @@
+
 local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
-Lighting.Technology = Enum.Technology.Voxel
-
 local player = Players.LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
-local hrp = character:WaitForChild("HumanoidRootPart")
 
-local ALTURA = 40
-local RAIO_GRADE = 1000
-local ESPACO = 4
-local HORARIO = 14
+-- CONFIGURAÇÕES DOS TETOS
+local ALTURA = 60
+local RAIO_GRADE = 600
+local ESPACO = 6
 
 local MAP_CONFIG = {
-    ["Bank 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["Biolab"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["Factory"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.5,
-        LIGHTS_ENABLED = false,
-    },
-
-    ["Hospital 3"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["Hotel 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["House 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
-    },
-
-    ["Mansion 2"] = {
-        BRILHO_SOL = 1.50,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
-    },
-
-    ["Mil Base"] = {
-        BRILHO_SOL = 2.50,
-        FORCA_LUZ = 0.5,
-        LIGHTS_ENABLED = false,
-    },
-
-    ["Office 3"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["Police Station"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
-    },
-
-    ["Research Facility"] = {
-        BRILHO_SOL = 2,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = true,
-    },
-
-    ["Workplace"] = {
-        BRILHO_SOL = 1.10,
-        FORCA_LUZ = 0.4,
-        LIGHTS_ENABLED = false,
-    },
+    ["Bank 2"] = {GLOBAL_SHADOWS = true},
+    ["Biolab"] = {GLOBAL_SHADOWS = true},
+    ["Factory"] = {GLOBAL_SHADOWS = true},
+    ["Hospital 3"] = {GLOBAL_SHADOWS = true},
+    ["Hotel 2"] = {GLOBAL_SHADOWS = true},
+    ["House 2"] = {GLOBAL_SHADOWS = true},
+    ["Mansion 2"] = {GLOBAL_SHADOWS = true},
+    ["Mil Base"] = {GLOBAL_SHADOWS = true},
+    ["Office 3"] = {GLOBAL_SHADOWS = true},
+    ["Police Station"] = {GLOBAL_SHADOWS = true},
+    ["Research Facility"] = {GLOBAL_SHADOWS = true},
+    ["Workplace"] = {GLOBAL_SHADOWS = true},
 }
 
 local MAP_KEYWORDS = {
@@ -101,6 +39,71 @@ local MAP_KEYWORDS = {
     ["Research Facility"] = {"research"},
     ["Workplace"] = {"workplace", "work place"},
 }
+
+for _, v in ipairs(Lighting:GetChildren()) do
+    if v:IsA("Atmosphere")
+    or v:IsA("BloomEffect")
+    or v:IsA("SunRaysEffect")
+    or v:IsA("ColorCorrectionEffect")
+    or v:IsA("DepthOfFieldEffect") then
+        v:Destroy()
+    end
+end
+
+Lighting.Technology = Enum.Technology.Voxel
+Lighting.GlobalShadows = false
+
+Lighting.Brightness = 2.25
+Lighting.ClockTime = 14
+Lighting.ExposureCompensation = 0
+
+Lighting.Ambient = Color3.fromRGB(195, 195, 195)
+Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
+
+Lighting.FogStart = 100000
+Lighting.FogEnd = 100000
+Lighting.FogColor = Color3.fromRGB(255, 255, 255)
+
+Lighting.EnvironmentDiffuseScale = 0
+Lighting.EnvironmentSpecularScale = 0
+
+pcall(function()
+    Lighting.ColorShift_Top = Color3.new(0, 0, 0)
+    Lighting.ColorShift_Bottom = Color3.new(0, 0, 0)
+end)
+
+Lighting.ChildAdded:Connect(function(obj)
+    if obj:IsA("Atmosphere")
+    or obj:IsA("BloomEffect")
+    or obj:IsA("SunRaysEffect")
+    or obj:IsA("ColorCorrectionEffect")
+    or obj:IsA("DepthOfFieldEffect") then
+        task.wait()
+        if obj.Parent then
+            obj:Destroy()
+        end
+    end
+end)
+
+local function disableLights()
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("PointLight")
+        or obj:IsA("SpotLight")
+        or obj:IsA("SurfaceLight") then
+            obj.Enabled = true
+        end
+    end
+end
+
+disableLights()
+
+Workspace.DescendantAdded:Connect(function(obj)
+    if obj:IsA("PointLight")
+    or obj:IsA("SpotLight")
+    or obj:IsA("SurfaceLight") then
+        obj.Enabled = false
+    end
+end)
 
 local function getMapInstance()
     for _, obj in ipairs(Workspace:GetChildren()) do
@@ -127,26 +130,11 @@ end
 local currentMap = nil
 local currentMapInstance = nil
 
-local function applyMapLights(mapName)
-    local cfg = MAP_CONFIG[mapName]
-    if not cfg then return end
-
-    for _, obj in ipairs(Workspace:GetDescendants()) do
-        if obj:IsA("Light") then
-            obj.Enabled = cfg.FORCA_LUZ > 0 and cfg.LIGHTS_ENABLED
-            obj.Brightness = cfg.FORCA_LUZ
-        end
-    end
-end
-
 local function applyMapConfig(mapName)
     local cfg = MAP_CONFIG[mapName]
     if not cfg then return end
 
-    Lighting.Brightness = cfg.BRILHO_SOL
-    Lighting.ClockTime = HORARIO
-
-    applyMapLights(mapName)
+    Lighting.GlobalShadows = cfg.GLOBAL_SHADOWS
 end
 
 local function checkAndApply(force)
@@ -162,64 +150,36 @@ local function checkAndApply(force)
     end
 end
 
-checkAndApply(true)
-
-task.spawn(function()
-    while true do
-        task.wait(3)
-        checkAndApply(false)
-    end
-end)
-
 local function applyCeilingShadows()
+    local character = player.Character
+    if not character then return end
+
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+
     local params = RaycastParams.new()
     params.FilterDescendantsInstances = {character}
     params.FilterType = Enum.RaycastFilterType.Exclude
 
     local origemBase = hrp.Position
+    local direcao = Vector3.new(0, 10, 0)
 
     local tetosEncontrados = {}
     local count = 0
 
     for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
         for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+
             local origem = origemBase + Vector3.new(x, 5, z)
-            local distanciaRestante = ALTURA
+            local result = Workspace:Raycast(origem, direcao, params)
 
-            for i = 1, 2 do
-                if distanciaRestante <= 0 then
-                    break
-                end
-
-                local result = Workspace:Raycast(
-                    origem,
-                    Vector3.new(0, distanciaRestante, 0),
-                    params
-                )
-
-                if not result then
-                    break
-                end
-
+            if result and result.Instance:IsA("BasePart") then
                 local teto = result.Instance
 
-                if teto:IsA("BasePart") then
-                    if not tetosEncontrados[teto] then
-                        tetosEncontrados[teto] = true
-                        teto.CastShadow = false
-                    end
+                if not tetosEncontrados[teto] then
+                    tetosEncontrados[teto] = true
+                    teto.CastShadow = false
                 end
-
-                local distanciaPercorrida =
-                    (result.Position - origem).Magnitude
-
-                distanciaRestante -= distanciaPercorrida + 0.1
-                origem = result.Position + Vector3.new(0, 0.1, 0)
-
-                params.FilterDescendantsInstances = {
-                    character,
-                    teto
-                }
             end
 
             count += 1
@@ -230,5 +190,32 @@ local function applyCeilingShadows()
         end
     end
 end
+
+checkAndApply(true)
+
+task.spawn(function()
+    while true do
+        task.wait(3)
+        checkAndApply(false)
+    end
+end)
+
+Workspace.ChildAdded:Connect(function()
+    task.delay(0.5, function()
+        checkAndApply(true)
+        applyCeilingShadows()
+    end)
+end)
+
+Workspace.ChildRemoved:Connect(function()
+    task.delay(0.5, function()
+        checkAndApply(true)
+    end)
+end)
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    applyCeilingShadows()
+end)
 
 task.spawn(applyCeilingShadows)
