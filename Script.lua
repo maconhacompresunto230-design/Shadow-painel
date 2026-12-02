@@ -4,7 +4,6 @@ local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 
--- CONFIGURAÇÕES DOS TETOS
 local ALTURA = 60
 local RAIO_GRADE = 600
 local ESPACO = 6
@@ -50,7 +49,7 @@ for _, v in ipairs(Lighting:GetChildren()) do
 end
 
 Lighting.Technology = Enum.Technology.Voxel
-Lighting.GlobalShadows = false
+Lighting.GlobalShadows = true
 
 Lighting.Brightness = 2.25
 Lighting.ClockTime = 14
@@ -89,7 +88,7 @@ local function disableLights()
         if obj:IsA("PointLight")
         or obj:IsA("SpotLight")
         or obj:IsA("SurfaceLight") then
-            obj.Enabled = true
+            obj.Enabled = false
         end
     end
 end
