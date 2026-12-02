@@ -4,23 +4,19 @@ local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 
-local ALTURA = 60
-local RAIO_GRADE = 600
-local ESPACO = 6
-
 local MAP_CONFIG = {
-    ["Bank 2"] = {GLOBAL_SHADOWS = true},
-    ["Biolab"] = {GLOBAL_SHADOWS = true},
+    ["Bank 2"] = {GLOBAL_SHADOWS = false},
+    ["Biolab"] = {GLOBAL_SHADOWS = false},
     ["Factory"] = {GLOBAL_SHADOWS = true},
-    ["Hospital 3"] = {GLOBAL_SHADOWS = true},
-    ["Hotel 2"] = {GLOBAL_SHADOWS = true},
-    ["House 2"] = {GLOBAL_SHADOWS = true},
-    ["Mansion 2"] = {GLOBAL_SHADOWS = true},
+    ["Hospital 3"] = {GLOBAL_SHADOWS = false},
+    ["Hotel 2"] = {GLOBAL_SHADOWS = false},
+    ["House 2"] = {GLOBAL_SHADOWS = false},
+    ["Mansion 2"] = {GLOBAL_SHADOWS = false},
     ["Mil Base"] = {GLOBAL_SHADOWS = true},
-    ["Office 3"] = {GLOBAL_SHADOWS = true},
-    ["Police Station"] = {GLOBAL_SHADOWS = true},
-    ["Research Facility"] = {GLOBAL_SHADOWS = true},
-    ["Workplace"] = {GLOBAL_SHADOWS = true},
+    ["Office 3"] = {GLOBAL_SHADOWS = false},
+    ["Police Station"] = {GLOBAL_SHADOWS = false},
+    ["Research Facility"] = {GLOBAL_SHADOWS = false},
+    ["Workplace"] = {GLOBAL_SHADOWS = false},
 }
 
 local MAP_KEYWORDS = {
@@ -49,7 +45,6 @@ for _, v in ipairs(Lighting:GetChildren()) do
 end
 
 Lighting.Technology = Enum.Technology.Voxel
-Lighting.GlobalShadows = true
 
 Lighting.Brightness = 2.25
 Lighting.ClockTime = 14
@@ -148,47 +143,6 @@ local function checkAndApply(force)
     end
 end
 
-local function applyCeilingShadows()
-    local character = player.Character
-    if not character then return end
-
-    local hrp = character:FindFirstChild("HumanoidRootPart")
-    if not hrp then return end
-
-    local params = RaycastParams.new()
-    params.FilterDescendantsInstances = {character}
-    params.FilterType = Enum.RaycastFilterType.Exclude
-
-    local origemBase = hrp.Position
-    local direcao = Vector3.new(0, 10, 0)
-
-    local tetosEncontrados = {}
-    local count = 0
-
-    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-
-            local origem = origemBase + Vector3.new(x, 5, z)
-            local result = Workspace:Raycast(origem, direcao, params)
-
-            if result and result.Instance:IsA("BasePart") then
-                local teto = result.Instance
-
-                if not tetosEncontrados[teto] then
-                    tetosEncontrados[teto] = true
-                    teto.CastShadow = false
-                end
-            end
-
-            count += 1
-
-            if count % 1000 == 0 then
-                task.wait()
-            end
-        end
-    end
-end
-
 checkAndApply(true)
 
 task.spawn(function()
@@ -201,7 +155,6 @@ end)
 Workspace.ChildAdded:Connect(function()
     task.delay(0.5, function()
         checkAndApply(true)
-        applyCeilingShadows()
     end)
 end)
 
@@ -213,7 +166,5 @@ end)
 
 player.CharacterAdded:Connect(function()
     task.wait(1)
-    applyCeilingShadows()
+    checkAndApply(true)
 end)
-
-task.spawn(applyCeilingShadows)
