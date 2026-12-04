@@ -16,8 +16,8 @@ local function applyCeilingShadows()
 
     for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
         for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = Vector3.new(x, 10, z)
-            local direcao = Vector3.new(0, 5, 0)
+            local origem = Vector3.new(x, 5, z)
+            local direcao = Vector3.new(0, ALTURA, 0)
 
             params.FilterDescendantsInstances = ignorados
 
@@ -36,33 +36,18 @@ local function applyCeilingShadows()
 end
 
 local MAP_PRESETS = {
-    ["Bank 2"]            = {L = 100, C = 20, X = 100, Y = 76, Z = 100},
-    ["Biolab"]            = {L = 70, C = 20, X = 100, Y = 76, Z = 100},
-    ["Factory"]           = {L = 50, C = 30, X = 100, Y = 76, Z = 100},
-    ["Hospital 3"]        = {L = 55, C = 15, X = 100, Y = 76, Z = 100},
-    ["Hotel 2"]           = {L = 100, C = 20, X = 100, Y = 75, Z = 100},
-    ["House 2"]           = {L = 40, C = 20, X = 100, Y = 76, Z = 100},
-    ["Mansion 2"]         = {L = 50, C = 15, X = 100, Y = 76, Z = 100},
-    ["Mil Base"]          = {L = 70, C = 20, X = 100, Y = 76, Z = 100},
-    ["Office 3"]          = {L = 55, C = 15, X = 100, Y = 76, Z = 100},
-    ["Police Station"]    = {L = 60, C = 15, X = 100, Y = 76, Z = 100},
-    ["Research Facility"] = {L = 60, C = 15, X = 100, Y = 76, Z = 100},
-    ["Workplace"]         = {L = 30, C = 15, X = 100, Y = 76, Z = 100},
-}
-
-local MAP_GLOBALSHADOW = {
-    ["Bank 2"] = false,
-    ["Biolab"] = true,
-    ["Factory"] = true,
-    ["Hospital 3"] = true,
-    ["Hotel 2"] = true,
-    ["House 2"] = true,
-    ["Mansion 2"] = true,
-    ["Mil Base"] = true,
-    ["Office 3"] = true,
-    ["Police Station"] = true,
-    ["Research Facility"] = true,
-    ["Workplace"] = true,
+    ["Bank 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Biolab"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Factory"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Hospital 3"]        = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Hotel 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["House 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
+    ["Mansion 2"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
+    ["Mil Base"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Office 3"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Police Station"]    = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Research Facility"] = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Workplace"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.10},
 }
 
 local MAP_KEYWORDS = {
@@ -83,24 +68,9 @@ local MAP_KEYWORDS = {
 local BIOLAB_SETTINGS = {
     CyanColor = Color3.fromRGB(0, 202, 255),
     GreenColor = Color3.fromRGB(0, 220, 170),
-    CyanBrightness = 1.4,
-    GreenBrightness = 0.3,
 }
 
-local ORIGINAL_SUN_SETTINGS = {
-    Brightness = Lighting.Brightness,
-    ExposureCompensation = Lighting.ExposureCompensation,
-    ClockTime = Lighting.ClockTime,
-    GeographicLatitude = Lighting.GeographicLatitude,
-    Ambient = Lighting.Ambient,
-    OutdoorAmbient = Lighting.OutdoorAmbient,
-    FogColor = Lighting.FogColor,
-    FogStart = Lighting.FogStart,
-    FogEnd = Lighting.FogEnd,
-    GlobalShadows = Lighting.GlobalShadows,
-    ShadowSoftness = Lighting.ShadowSoftness,
-    Technology = Lighting.Technology,
-}
+local ORIGINAL_SUN_BRIGHTNESS = Lighting.Brightness
 
 pcall(function()
     Lighting.Technology = Enum.Technology.Voxel
@@ -108,7 +78,7 @@ end)
 
 Lighting.Ambient = Color3.fromRGB(195, 195, 195)
 Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
-Lighting.ShadowSoftness = 0.3
+Lighting.ShadowSoftness = 0
 
 for _, c in ipairs(Lighting:GetChildren()) do
     if c:IsA("ColorCorrectionEffect") and c.Name == "OldLightRetro" then
@@ -122,22 +92,17 @@ end
 
 local retro = Instance.new("ColorCorrectionEffect")
 retro.Name = "OldLightRetro"
-retro.Brightness = -0.03
-retro.Contrast = -0.08
-retro.Saturation = -0.08
+retro.Brightness = -0.1
+retro.Contrast = -0.2
+retro.Saturation = -0.2
 retro.Parent = Lighting
-
-local whiteIntensity = 100
-local coloredIntensity = 100
-local sunX = 100
-local sunY = 76
-local sunBrightness = 100
 
 local currentMap = nil
 local currentMapInstance = nil
-local currentShadowState = false
-local currentGlobalShadowState = false
 local lastApplyTime = 0
+
+local currentForceLight = 1
+local currentSunBrightness = 1
 
 local function getMapInstance()
     for _, obj in ipairs(Workspace:GetChildren()) do
@@ -183,13 +148,6 @@ end
 local LightCache = {}
 local BioLabLights = {}
 
-local function isColoredLight(col)
-    local mx = math.max(col.R, col.G, col.B)
-    local mn = math.min(col.R, col.G, col.B)
-
-    return (mx - mn) > 0.15
-end
-
 local function RegistrarObjeto(obj)
     if obj:IsA("Light") then
         if not LightCache[obj] then
@@ -222,9 +180,6 @@ end
 Workspace.DescendantAdded:Connect(RegistrarObjeto)
 
 local function applyAllLights()
-    local fw = whiteIntensity / 100
-    local fc = coloredIntensity / 100
-
     for obj, data in pairs(LightCache) do
         if obj and obj.Parent then
             if table.find(BioLabLights, obj) then
@@ -242,52 +197,42 @@ local function applyAllLights()
 
                 if isRed then
                     obj.Color = origCol
-                    obj.Brightness = data.b * fw
                 elseif isGreen then
                     obj.Color = BIOLAB_SETTINGS.GreenColor
-                    obj.Brightness = data.b * fc * BIOLAB_SETTINGS.GreenBrightness
                 elseif isCyan then
                     obj.Color = BIOLAB_SETTINGS.CyanColor
-                    obj.Brightness = data.b * fc * BIOLAB_SETTINGS.CyanBrightness
                 else
                     obj.Color = origCol
-                    obj.Brightness = data.b * fw
                 end
 
+                obj.Brightness = data.b * currentForceLight
                 obj.Enabled = true
             else
-                local isColor = isColoredLight(data.c)
-                local factor = isColor and fc or fw
-
                 obj.Color = data.c
-                obj.Brightness = data.b * factor
-                obj.Enabled = factor > 0.01
+                obj.Brightness = data.b * currentForceLight
+                obj.Enabled = currentForceLight > 0.01
             end
         end
     end
 end
 
 local function applySun()
-    Lighting.ClockTime = (sunX / 100) * 14
-    Lighting.GeographicLatitude = ((sunY / 100) * 160) - 80
-    Lighting.Brightness = ORIGINAL_SUN_SETTINGS.Brightness * (sunBrightness / 100)
+    Lighting.Brightness = ORIGINAL_SUN_BRIGHTNESS * currentSunBrightness
 end
 
-local function applyRealShadows(enable)
+local function applyRealShadows()
     for _, obj in ipairs(Workspace:GetDescendants()) do
         if obj:IsA("BasePart") then
             local s = obj.Size
 
             if CeilingParts[obj] then
                 obj.CastShadow = false
-            elseif enable then
+            else
                 if s.X >= 80 or s.Y >= 80 or s.Z >= 80 then
                     obj.CastShadow = false
                 else
                     obj.CastShadow = true
                 end
-            else
-                obj.CastShadow = false
             end
         end
     end
@@ -300,20 +245,12 @@ local function applyMapPreset(mapName)
     Lighting.Ambient = Color3.fromRGB(195, 195, 195)
     Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
 
-    whiteIntensity = cfg.L
-    coloredIntensity = cfg.C
-    sunX = cfg.X
-    sunY = cfg.Y
-    sunBrightness = cfg.Z
-
-    currentShadowState = true
-    currentGlobalShadowState = MAP_GLOBALSHADOW[mapName] or false
+    currentForceLight = cfg.FORCA_LUZ
+    currentSunBrightness = cfg.BRILHO_SOL
 
     applyAllLights()
     applySun()
-    applyRealShadows(currentShadowState)
-
-    Lighting.GlobalShadows = currentGlobalShadowState
+    applyRealShadows()
 
     task.spawn(applyCeilingShadows)
 end
@@ -363,7 +300,7 @@ local newPartsQueue = {}
 local processing = false
 
 Workspace.DescendantAdded:Connect(function(obj)
-    if not currentMap or not currentShadowState then return end
+    if not currentMap then return end
 
     if obj:IsA("BasePart") then
         table.insert(newPartsQueue, obj)
@@ -399,16 +336,8 @@ task.spawn(function()
 
         checkAndApply(false)
 
-        if currentMap and currentShadowState then
-            applyRealShadowsBatch()
-        end
-
         if currentMap then
-            local shouldGlobal = currentGlobalShadowState
-
-            if Lighting.GlobalShadows ~= shouldGlobal then
-                Lighting.GlobalShadows = shouldGlobal
-            end
+            applyRealShadowsBatch()
         end
     end
 end)
