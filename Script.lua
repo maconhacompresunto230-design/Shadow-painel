@@ -65,8 +65,6 @@ pcall(function()
     Lighting.Technology = Enum.Technology.Voxel
 end)
 
-Lighting.Ambient = Color3.fromRGB(195, 195, 195)
-Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
 Lighting.ClockTime = 14
 
 local currentMap = nil
@@ -116,7 +114,7 @@ local function applyLights(force)
     for _, obj in ipairs(Workspace:GetDescendants()) do
         if obj:IsA("Light") then
             if force <= 0 then
-                obj.Enabled = true
+                obj.Enabled = false
             else
                 obj.Enabled = true
                 obj.Brightness = force
@@ -129,9 +127,7 @@ local function applyMapPreset(mapName)
     local cfg = MAP_PRESETS[mapName]
     if not cfg then return end
 
-    Lighting.Ambient = Color3.fromRGB(195, 195, 195)
-    Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
-    Lighting.ClockTime = 14
+Lighting.ClockTime = 14
     Lighting.Brightness = cfg.BRILHO_SOL
 
     local shadow = MAP_SHADOW[mapName] == true
@@ -166,7 +162,7 @@ Workspace.DescendantAdded:Connect(function(obj)
 
     if obj:IsA("Light") then
         if cfg.FORCA_LUZ <= 0 then
-            obj.Enabled = true
+            obj.Enabled = false
         else
             obj.Enabled = true
             obj.Brightness = cfg.FORCA_LUZ
@@ -196,14 +192,6 @@ task.spawn(function()
 
         if Lighting.ClockTime ~= 14 then
             Lighting.ClockTime = 14
-        end
-
-        if Lighting.Ambient ~= Color3.fromRGB(195, 195, 195) then
-            Lighting.Ambient = Color3.fromRGB(195, 195, 195)
-        end
-
-        if Lighting.OutdoorAmbient ~= Color3.fromRGB(100, 100, 100) then
-            Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
         end
 
         if currentMap then
