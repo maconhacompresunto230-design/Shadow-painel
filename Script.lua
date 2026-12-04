@@ -16,7 +16,7 @@ local function applyCeilingShadows()
 
     for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
         for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = Vector3.new(x, 5, z)
+            local origem = Vector3.new(x, ALTURA, z)
             local direcao = Vector3.new(0, ALTURA, 0)
 
             params.FilterDescendantsInstances = ignorados
@@ -36,10 +36,10 @@ local function applyCeilingShadows()
 end
 
 local MAP_PRESETS = {
-    ["Bank 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Bank 2"]            = {FORCA_LUZ = 0.5, BRILHO_SOL = 2},
     ["Biolab"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
     ["Factory"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Hospital 3"]        = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Hospital 3"]        = {FORCA_LUZ = 0.5, BRILHO_SOL = 2},
     ["Hotel 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
     ["House 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
     ["Mansion 2"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
@@ -65,11 +65,6 @@ local MAP_KEYWORDS = {
     ["Workplace"] = {"workplace", "work place"},
 }
 
-local BIOLAB_SETTINGS = {
-    CyanColor = Color3.fromRGB(0, 202, 255),
-    GreenColor = Color3.fromRGB(0, 220, 170),
-}
-
 local ORIGINAL_SUN_BRIGHTNESS = Lighting.Brightness
 
 pcall(function()
@@ -78,7 +73,7 @@ end)
 
 Lighting.Ambient = Color3.fromRGB(195, 195, 195)
 Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
-Lighting.ShadowSoftness = 0
+Lighting.ShadowSoftness = 0.3
 
 for _, c in ipairs(Lighting:GetChildren()) do
     if c:IsA("ColorCorrectionEffect") and c.Name == "OldLightRetro" then
@@ -126,50 +121,16 @@ local function getMapInstance()
     return nil, nil
 end
 
-local function isInBiolab(obj)
-    local curr = obj.Parent
-
-    while curr and curr ~= Workspace do
-        local n = curr.Name:lower()
-
-        if (n == "biolab" or n == "bio_lab" or n == "lab")
-        and not n:find("outside")
-        and not n:find("exterior")
-        and not n:find("fora") then
-            return true
-        end
-
-        curr = curr.Parent
-    end
-
-    return false
-end
-
 local LightCache = {}
-local BioLabLights = {}
 
 local function RegistrarObjeto(obj)
-    if obj:IsA("Light") then
-        if not LightCache[obj] then
-            LightCache[obj] = {
-                b = obj.Brightness,
-                r = obj.Range,
-                c = obj.Color,
-                s = obj.Shadows
-            }
-        end
-
-        if isInBiolab(obj) and not table.find(BioLabLights, obj) then
-            local col = obj.Color
-
-            local isRed = col.R > 0.6
-                and col.G < 0.2
-                and col.B < 0.2
-
-            if not isRed then
-                table.insert(BioLabLights, obj)
-            end
-        end
+    if obj:IsA("Light") and not LightCache[obj] then
+        LightCache[obj] = {
+            b = obj.Brightness,
+            r = obj.Range,
+            c = obj.Color,
+            s = obj.Shadows
+        }
     end
 end
 
@@ -182,36 +143,9 @@ Workspace.DescendantAdded:Connect(RegistrarObjeto)
 local function applyAllLights()
     for obj, data in pairs(LightCache) do
         if obj and obj.Parent then
-            if table.find(BioLabLights, obj) then
-                local origCol = data.c
-
-                local isGreen = origCol.G > origCol.R
-                    and origCol.G > origCol.B
-
-                local isCyan = origCol.B > origCol.R
-                    and origCol.B > origCol.G
-
-                local isRed = origCol.R > 0.6
-                    and origCol.G < 0.2
-                    and origCol.B < 0.2
-
-                if isRed then
-                    obj.Color = origCol
-                elseif isGreen then
-                    obj.Color = BIOLAB_SETTINGS.GreenColor
-                elseif isCyan then
-                    obj.Color = BIOLAB_SETTINGS.CyanColor
-                else
-                    obj.Color = origCol
-                end
-
-                obj.Brightness = data.b * currentForceLight
-                obj.Enabled = true
-            else
-                obj.Color = data.c
-                obj.Brightness = data.b * currentForceLight
-                obj.Enabled = currentForceLight > 0.01
-            end
+            obj.Color = data.c
+            obj.Brightness = data.b * currentForceLight
+            obj.Enabled = currentForceLight > 0.01
         end
     end
 end
