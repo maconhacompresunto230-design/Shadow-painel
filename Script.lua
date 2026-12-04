@@ -2,7 +2,7 @@ local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
 local ALTURA = 40
-local RAIO_GRADE = 240
+local RAIO_GRADE = 440
 local ESPACO = 4
 
 local CeilingParts = setmetatable({}, {__mode = "k"})
@@ -16,8 +16,8 @@ local function applyCeilingShadows()
 
     for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
         for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = Vector3.new(x, ALTURA, z)
-            local direcao = Vector3.new(0, -ALTURA, 0)
+            local origem = Vector3.new(x, 10, z)
+            local direcao = Vector3.new(0, 5, 0)
 
             params.FilterDescendantsInstances = ignorados
 
@@ -36,33 +36,18 @@ local function applyCeilingShadows()
 end
 
 local MAP_PRESETS = {
-    ["Bank 2"]            = {L = 55, C = 20, X = 100, Y = 76, Z = 100},
-    ["Biolab"]            = {L = 60, C = 20, X = 100, Y = 76, Z = 100},
-    ["Factory"]           = {L = 55, C = 30, X = 100, Y = 76, Z = 100},
+    ["Bank 2"]            = {L = 100, C = 20, X = 100, Y = 76, Z = 100},
+    ["Biolab"]            = {L = 70, C = 20, X = 100, Y = 76, Z = 100},
+    ["Factory"]           = {L = 50, C = 30, X = 100, Y = 76, Z = 100},
     ["Hospital 3"]        = {L = 55, C = 15, X = 100, Y = 76, Z = 100},
-    ["Hotel 2"]           = {L = 50, C = 20, X = 100, Y = 75, Z = 100},
-    ["House 2"]           = {L = 45, C = 20, X = 100, Y = 76, Z = 100},
-    ["Mansion 2"]         = {L = 45, C = 15, X = 100, Y = 76, Z = 100},
-    ["Mil Base"]          = {L = 45, C = 20, X = 100, Y = 76, Z = 100},
-    ["Office 3"]          = {L = 45, C = 15, X = 100, Y = 76, Z = 100},
+    ["Hotel 2"]           = {L = 100, C = 20, X = 100, Y = 75, Z = 100},
+    ["House 2"]           = {L = 40, C = 20, X = 100, Y = 76, Z = 100},
+    ["Mansion 2"]         = {L = 50, C = 15, X = 100, Y = 76, Z = 100},
+    ["Mil Base"]          = {L = 70, C = 20, X = 100, Y = 76, Z = 100},
+    ["Office 3"]          = {L = 55, C = 15, X = 100, Y = 76, Z = 100},
     ["Police Station"]    = {L = 60, C = 15, X = 100, Y = 76, Z = 100},
-    ["Research Facility"] = {L = 50, C = 15, X = 100, Y = 76, Z = 100},
-    ["Workplace"]         = {L = 45, C = 15, X = 100, Y = 76, Z = 100},
-}
-
-local MAP_SHADOW = {
-    ["Bank 2"] = true,
-    ["Biolab"] = true,
-    ["Factory"] = true,
-    ["Hospital 3"] = true,
-    ["Hotel 2"] = true,
-    ["House 2"] = true,
-    ["Mansion 2"] = true,
-    ["Mil Base"] = true,
-    ["Office 3"] = true,
-    ["Police Station"] = true,
-    ["Research Facility"] = true,
-    ["Workplace"] = true,
+    ["Research Facility"] = {L = 60, C = 15, X = 100, Y = 76, Z = 100},
+    ["Workplace"]         = {L = 30, C = 15, X = 100, Y = 76, Z = 100},
 }
 
 local MAP_GLOBALSHADOW = {
@@ -137,14 +122,10 @@ end
 
 local retro = Instance.new("ColorCorrectionEffect")
 retro.Name = "OldLightRetro"
-retro.Brightness = -0.1
-retro.Contrast = -0.2
-retro.Saturation = -0.2
-retro.TintColor = Color3.fromRGB(255, 248, 238)
+retro.Brightness = -0.03
+retro.Contrast = -0.08
+retro.Saturation = -0.08
 retro.Parent = Lighting
-
-Lighting.ColorShift_Top = Color3.fromRGB(200, 200, 200)
-Lighting.ColorShift_Bottom = Color3.fromRGB(190, 190, 190)
 
 local whiteIntensity = 100
 local coloredIntensity = 100
@@ -325,7 +306,7 @@ local function applyMapPreset(mapName)
     sunY = cfg.Y
     sunBrightness = cfg.Z
 
-    currentShadowState = MAP_SHADOW[mapName] or false
+    currentShadowState = true
     currentGlobalShadowState = MAP_GLOBALSHADOW[mapName] or false
 
     applyAllLights()
