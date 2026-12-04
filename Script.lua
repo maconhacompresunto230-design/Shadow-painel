@@ -87,9 +87,9 @@ end
 
 local retro = Instance.new("ColorCorrectionEffect")
 retro.Name = "OldLightRetro"
-retro.Brightness = -0.1
-retro.Contrast = -0.2
-retro.Saturation = -0.2
+retro.Brightness = 0
+retro.Contrast = 0
+retro.Saturation = 0
 retro.Parent = Lighting
 
 local currentMap = nil
