@@ -2,18 +2,18 @@ local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
 local MAP_PRESETS = {
-    ["Bank 2"]            = {L = 45,  C = 20,  X = 58, Y = 76, Z = 15},
-    ["Biolab"]            = {L = 55,  C = 15,  X = 58, Y = 76, Z = 65},
-    ["Factory"]           = {L = 45,  C = 100, X = 58, Y = 76, Z = 100},
-    ["Hospital 3"]        = {L = 41,  C = 0,   X = 58, Y = 76, Z = 55},
-    ["Hotel 2"]           = {L = 30,  C = 13,  X = 58, Y = 75, Z = 55},
-    ["House 2"]           = {L = 14,  C = 66,  X = 58, Y = 76, Z = 57},
-    ["Mansion 2"]         = {L = 16,  C = 0,   X = 58, Y = 76, Z = 60},
-    ["Mil Base"]          = {L = 10,  C = 30,  X = 58, Y = 76, Z = 100},
-    ["Office 3"]          = {L = 0,   C = 0,   X = 58, Y = 76, Z = 73},
-    ["Police Station"]    = {L = 66,  C = 0,   X = 58, Y = 76, Z = 12},
-    ["Research Facility"] = {L = 30,  C = 5,   X = 58, Y = 76, Z = 60},
-    ["Workplace"]         = {L = 15,  C = 0,   X = 58, Y = 76, Z = 25},
+    ["Bank 2"]            = {L = 45,  C = 20,  X = 100, Y = 76, Z = 15},
+    ["Biolab"]            = {L = 55,  C = 15,  X = 100, Y = 76, Z = 65},
+    ["Factory"]           = {L = 45,  C = 100, X = 100, Y = 76, Z = 100},
+    ["Hospital 3"]        = {L = 41,  C = 0,   X = 100, Y = 76, Z = 55},
+    ["Hotel 2"]           = {L = 30,  C = 13,  X = 100, Y = 75, Z = 55},
+    ["House 2"]           = {L = 14,  C = 66,  X = 100, Y = 76, Z = 57},
+    ["Mansion 2"]         = {L = 16,  C = 0,   X = 100, Y = 76, Z = 60},
+    ["Mil Base"]          = {L = 10,  C = 30,  X = 100, Y = 76, Z = 100},
+    ["Office 3"]          = {L = 0,   C = 0,   X = 100, Y = 76, Z = 73},
+    ["Police Station"]    = {L = 66,  C = 0,   X = 100, Y = 76, Z = 12},
+    ["Research Facility"] = {L = 30,  C = 5,   X = 100, Y = 76, Z = 60},
+    ["Workplace"]         = {L = 15,  C = 0,   X = 100, Y = 76, Z = 25},
 }
 
 local MAP_SHADOW = {
@@ -112,7 +112,7 @@ Lighting.ColorShift_Bottom = Color3.fromRGB(190, 190, 190)
 
 local whiteIntensity = 100
 local coloredIntensity = 100
-local sunX = 58
+local sunX = 100
 local sunY = 76
 local sunBrightness = 100
 
