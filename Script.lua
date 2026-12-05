@@ -4,23 +4,238 @@ local Workspace = game:GetService("Workspace")
 
 local player = Players.LocalPlayer
 
-local ALTURA = 60
-local RAIO_GRADE = 460
+local ALTURA = 40
+local RAIO_GRADE = 440
 local ESPACO = 4
 
 local MAP_PRESETS = {
-    ["Bank 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Biolab"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Factory"]           = {FORCA_LUZ = 0.2, BRILHO_SOL = 2},
-    ["Hospital 3"]        = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Hotel 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["House 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
-    ["Mansion 2"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
-    ["Mil Base"]          = {FORCA_LUZ = 0.2, BRILHO_SOL = 2},
-    ["Office 3"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Police Station"]    = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Research Facility"] = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Workplace"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.10},
+    ["Bank 2"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Biolab"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Factory"] = {
+        BRILHO_SOL = 2.2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.2
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Hospital 3"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Hotel 2"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["House 2"] = {
+        BRILHO_SOL = 1.50,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Mansion 2"] = {
+        BRILHO_SOL = 1.50,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Mil Base"] = {
+        BRILHO_SOL = 2.2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.2
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Office 3"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Police Station"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Research Facility"] = {
+        BRILHO_SOL = 2,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = true
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
+
+    ["Workplace"] = {
+        BRILHO_SOL = 1.10,
+
+        LIGHTS = function(mapInstance)
+            local FORCA_LUZ = 0.4
+
+            for _, obj in ipairs(mapInstance:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end,
+    },
 }
 
 local MAP_SHADOW = {
@@ -99,8 +314,8 @@ local function getMapInstance()
     return nil, nil
 end
 
-local function applyShadows(enable)
-    for _, obj in ipairs(Workspace:GetDescendants()) do
+local function applyShadows(enable, mapInstance)
+    for _, obj in ipairs(mapInstance:GetDescendants()) do
         if obj:IsA("BasePart") then
             local size = obj.Size
 
@@ -150,7 +365,7 @@ local function applyCeilingShadows()
     end
 end
 
-local function applyMapPreset(mapName)
+local function applyMapPreset(mapName, mapInstance)
     local cfg = MAP_PRESETS[mapName]
     if not cfg then return end
 
@@ -162,20 +377,10 @@ local function applyMapPreset(mapName)
 
     Lighting.GlobalShadows = globalShadow
 
-    local FORCA_LUZ = cfg.FORCA_LUZ
+    cfg.LIGHTS(mapInstance)
 
-    for _, obj in ipairs(Workspace:GetDescendants()) do
-        if obj:IsA("Light") then
-            if FORCA_LUZ <= 0 then
-                obj.Enabled = false
-            else
-                obj.Enabled = true
-                obj.Brightness = FORCA_LUZ
-            end
-        end
-    end
+    applyShadows(shadow, mapInstance)
 
-    applyShadows(shadow)
     task.spawn(applyCeilingShadows)
 end
 
@@ -188,27 +393,21 @@ local function checkAndApply()
         currentMapInstance = inst
         currentMap = mapName
 
-        applyMapPreset(mapName)
+        applyMapPreset(mapName, inst)
     end
 end
 
 checkAndApply()
 
 Workspace.DescendantAdded:Connect(function(obj)
-    if not currentMap then return end
+    if not currentMapInstance then return end
+    if not obj:IsDescendantOf(currentMapInstance) then return end
 
     local cfg = MAP_PRESETS[currentMap]
     if not cfg then return end
 
     if obj:IsA("Light") then
-        local FORCA_LUZ = cfg.FORCA_LUZ
-
-        if FORCA_LUZ <= 0 then
-            obj.Enabled = false
-        else
-            obj.Enabled = true
-            obj.Brightness = FORCA_LUZ
-        end
+        cfg.LIGHTS(currentMapInstance)
 
     elseif obj:IsA("BasePart") then
         local size = obj.Size
@@ -228,6 +427,7 @@ end)
 
 player.CharacterAdded:Connect(function()
     task.wait(1)
+
     if currentMap then
         task.spawn(applyCeilingShadows)
     end
