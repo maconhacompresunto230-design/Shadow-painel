@@ -1,19 +1,26 @@
+local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
+
+local player = Players.LocalPlayer
+
+local ALTURA = 60
+local RAIO_GRADE = 460
+local ESPACO = 4
 
 local MAP_PRESETS = {
     ["Bank 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
     ["Biolab"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
     ["Factory"]           = {FORCA_LUZ = 0.2, BRILHO_SOL = 2},
     ["Hospital 3"]        = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Hotel 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["House 2"]            = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
-    ["Mansion 2"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
-    ["Mil Base"]           = {FORCA_LUZ = 0.2, BRILHO_SOL = 2},
-    ["Office 3"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Police Station"]     = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Research Facility"]  = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
-    ["Workplace"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.10},
+    ["Hotel 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["House 2"]           = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
+    ["Mansion 2"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.50},
+    ["Mil Base"]          = {FORCA_LUZ = 0.2, BRILHO_SOL = 2},
+    ["Office 3"]          = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Police Station"]    = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Research Facility"] = {FORCA_LUZ = 0.4, BRILHO_SOL = 2},
+    ["Workplace"]         = {FORCA_LUZ = 0.4, BRILHO_SOL = 1.10},
 }
 
 local MAP_SHADOW = {
@@ -110,14 +117,34 @@ local function applyShadows(enable)
     end
 end
 
-local function applyLights(force)
-    for _, obj in ipairs(Workspace:GetDescendants()) do
-        if obj:IsA("Light") then
-            if force <= 0 then
-                obj.Enabled = false
-            else
-                obj.Enabled = true
-                obj.Brightness = force
+local function applyCeilingShadows()
+    local character = player.Character
+    if not character then return end
+
+    local hrp = character:FindFirstChild("HumanoidRootPart")
+    if not hrp then return end
+
+    local params = RaycastParams.new()
+    params.FilterDescendantsInstances = {character}
+    params.FilterType = Enum.RaycastFilterType.Exclude
+
+    local origemBase = hrp.Position
+    local direcao = Vector3.new(0, ALTURA, 0)
+
+    local tetosEncontrados = {}
+
+    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
+            local origem = origemBase + Vector3.new(x, 0, z)
+            local result = Workspace:Raycast(origem, direcao, params)
+
+            if result and result.Instance:IsA("BasePart") then
+                local teto = result.Instance
+
+                if not tetosEncontrados[teto] then
+                    tetosEncontrados[teto] = true
+                    teto.CastShadow = false
+                end
             end
         end
     end
@@ -127,7 +154,7 @@ local function applyMapPreset(mapName)
     local cfg = MAP_PRESETS[mapName]
     if not cfg then return end
 
-Lighting.ClockTime = 14
+    Lighting.ClockTime = 14
     Lighting.Brightness = cfg.BRILHO_SOL
 
     local shadow = MAP_SHADOW[mapName] == true
@@ -135,8 +162,21 @@ Lighting.ClockTime = 14
 
     Lighting.GlobalShadows = globalShadow
 
-    applyLights(cfg.FORCA_LUZ)
+    local FORCA_LUZ = cfg.FORCA_LUZ
+
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("Light") then
+            if FORCA_LUZ <= 0 then
+                obj.Enabled = false
+            else
+                obj.Enabled = true
+                obj.Brightness = FORCA_LUZ
+            end
+        end
+    end
+
     applyShadows(shadow)
+    task.spawn(applyCeilingShadows)
 end
 
 local function checkAndApply()
@@ -161,11 +201,13 @@ Workspace.DescendantAdded:Connect(function(obj)
     if not cfg then return end
 
     if obj:IsA("Light") then
-        if cfg.FORCA_LUZ <= 0 then
+        local FORCA_LUZ = cfg.FORCA_LUZ
+
+        if FORCA_LUZ <= 0 then
             obj.Enabled = false
         else
             obj.Enabled = true
-            obj.Brightness = cfg.FORCA_LUZ
+            obj.Brightness = FORCA_LUZ
         end
 
     elseif obj:IsA("BasePart") then
@@ -181,6 +223,13 @@ Workspace.DescendantAdded:Connect(function(obj)
         else
             obj.CastShadow = false
         end
+    end
+end)
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    if currentMap then
+        task.spawn(applyCeilingShadows)
     end
 end)
 
