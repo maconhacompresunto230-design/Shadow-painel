@@ -1,21 +1,21 @@
-local Players = game:GetService("Players")
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
-local player = Players.LocalPlayer
+local ORIGINAL_BRIGHTNESS = Lighting.Brightness
 
-local ALTURA = 40
-local RAIO_GRADE = 440
-local ESPACO = 4
+Lighting.Technology = Enum.Technology.Voxel
+Lighting.Ambient = Color3.fromRGB(195, 195, 195)
+Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
+Lighting.ClockTime = 14
 
 local MAP_PRESETS = {
+
     ["Bank 2"] = {
-        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.50,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -25,16 +25,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Biolab"] = {
+        FORCA_LUZ = 0.4,
         BRILHO_SOL = 2,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -44,54 +43,51 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Factory"] = {
-        BRILHO_SOL = 2.2,
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 2,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.2
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = false
+                        obj.Enabled = true
                         obj.Brightness = FORCA_LUZ
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Hospital 3"] = {
-        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.50,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
                     else
-                        obj.Enabled = false
+                        obj.Enabled = true
                         obj.Brightness = FORCA_LUZ
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Hotel 2"] = {
-        BRILHO_SOL = 2,
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.80,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -101,16 +97,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["House 2"] = {
-        BRILHO_SOL = 1.50,
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.40,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -120,16 +115,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Mansion 2"] = {
+        FORCA_LUZ = 0.4,
         BRILHO_SOL = 1.50,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -139,16 +133,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Mil Base"] = {
-        BRILHO_SOL = 2.2,
+        FORCA_LUZ = 0.2,
+        BRILHO_SOL = 2,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.2
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -158,54 +151,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
     ["Office 3"] = {
+        FORCA_LUZ = 0.4,
         BRILHO_SOL = 2,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Police Station"] = {
-        BRILHO_SOL = 2,
-
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
-                if obj:IsA("Light") then
-                    if FORCA_LUZ <= 0 then
-                        obj.Enabled = false
-                    else
-                        obj.Enabled = false
-                        obj.Brightness = FORCA_LUZ
-                    end
-                end
-            end
-        end,
-    },
-
-    ["Research Facility"] = {
-        BRILHO_SOL = 2,
-
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -215,16 +169,15 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
     },
 
-    ["Workplace"] = {
-        BRILHO_SOL = 1.10,
+    ["Police Station"] = {
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 2,
 
-        LIGHTS = function(mapInstance)
-            local FORCA_LUZ = 0.4
-
-            for _, obj in ipairs(mapInstance:GetDescendants()) do
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
                 if obj:IsA("Light") then
                     if FORCA_LUZ <= 0 then
                         obj.Enabled = false
@@ -234,7 +187,43 @@ local MAP_PRESETS = {
                     end
                 end
             end
-        end,
+        end
+    },
+
+    ["Research Facility"] = {
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 2,
+
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end
+    },
+
+    ["Workplace"] = {
+        FORCA_LUZ = 0.4,
+        BRILHO_SOL = 1.10,
+
+        APPLY_LIGHTS = function(FORCA_LUZ)
+            for _, obj in ipairs(Workspace:GetDescendants()) do
+                if obj:IsA("Light") then
+                    if FORCA_LUZ <= 0 then
+                        obj.Enabled = false
+                    else
+                        obj.Enabled = false
+                        obj.Brightness = FORCA_LUZ
+                    end
+                end
+            end
+        end
     },
 }
 
@@ -253,17 +242,17 @@ local MAP_SHADOW = {
     ["Workplace"] = true,
 }
 
-local MAP_GLOBAL_SHADOW = {
-    ["Bank 2"] = true,
+local MAP_GLOBALSHADOW = {
+    ["Bank 2"] = false,
     ["Biolab"] = true,
     ["Factory"] = true,
-    ["Hospital 3"] = true,
-    ["Hotel 2"] = true,
+    ["Hospital 3"] = false,
+    ["Hotel 2"] = false,
     ["House 2"] = true,
-    ["Mansion 2"] = true,
+    ["Mansion 2"] = false,
     ["Mil Base"] = true,
-    ["Office 3"] = true,
-    ["Police Station"] = true,
+    ["Office 3"] = false,
+    ["Police Station"] = false,
     ["Research Facility"] = true,
     ["Workplace"] = true,
 }
@@ -283,25 +272,21 @@ local MAP_KEYWORDS = {
     ["Workplace"] = {"workplace", "work place"},
 }
 
-pcall(function()
-    Lighting.Technology = Enum.Technology.Voxel
-end)
-
-Lighting.ClockTime = 14
-
 local currentMap = nil
 local currentMapInstance = nil
+local currentShadowState = true
+local currentGlobalShadowState = false
 
 local function getMapInstance()
     for _, obj in ipairs(Workspace:GetChildren()) do
         local curr = obj
 
         while curr and curr ~= Workspace do
-            local name = curr.Name:lower()
+            local n = curr.Name:lower()
 
             for mapName, keywords in pairs(MAP_KEYWORDS) do
-                for _, keyword in ipairs(keywords) do
-                    if name == keyword or name:find(keyword, 1, true) then
+                for _, kw in ipairs(keywords) do
+                    if n == kw or n:find(kw) then
                         return curr, mapName
                     end
                 end
@@ -314,74 +299,46 @@ local function getMapInstance()
     return nil, nil
 end
 
-local function applyShadows(enable, mapInstance)
-    for _, obj in ipairs(mapInstance:GetDescendants()) do
-        if obj:IsA("BasePart") then
-            local size = obj.Size
+local function applyPartShadow(obj)
+    if not obj:IsA("BasePart") then return end
 
-            if enable and not (
-                size.X >= 80 or
-                size.Y >= 80 or
-                size.Z >= 80
-            ) then
-                obj.CastShadow = true
-            else
-                obj.CastShadow = false
-            end
-        end
+    if currentShadowState then
+        local s = obj.Size
+
+        obj.CastShadow = not (
+            s.X >= 80 or
+            s.Y >= 80 or
+            s.Z >= 80
+        )
+    else
+        obj.CastShadow = false
     end
 end
 
-local function applyCeilingShadows()
-    local character = player.Character
-    if not character then return end
-
-    local hrp = character:FindFirstChild("HumanoidRootPart")
-    if not hrp then return end
-
-    local params = RaycastParams.new()
-    params.FilterDescendantsInstances = {character}
-    params.FilterType = Enum.RaycastFilterType.Exclude
-
-    local origemBase = hrp.Position
-    local direcao = Vector3.new(0, ALTURA, 0)
-
-    local tetosEncontrados = {}
-
-    for x = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-        for z = -RAIO_GRADE, RAIO_GRADE, ESPACO do
-            local origem = origemBase + Vector3.new(x, 0, z)
-            local result = Workspace:Raycast(origem, direcao, params)
-
-            if result and result.Instance:IsA("BasePart") then
-                local teto = result.Instance
-
-                if not tetosEncontrados[teto] then
-                    tetosEncontrados[teto] = true
-                    teto.CastShadow = false
-                end
-            end
-        end
-    end
-end
-
-local function applyMapPreset(mapName, mapInstance)
+local function applyMapPreset(mapName)
     local cfg = MAP_PRESETS[mapName]
     if not cfg then return end
 
+    currentMap = mapName
+
+    currentShadowState = MAP_SHADOW[mapName]
+    currentGlobalShadowState = MAP_GLOBALSHADOW[mapName] or false
+
     Lighting.ClockTime = 14
-    Lighting.Brightness = cfg.BRILHO_SOL
+    Lighting.Brightness = ORIGINAL_BRIGHTNESS * (cfg.BRILHO_SOL / 100)
 
-    local shadow = MAP_SHADOW[mapName] == true
-    local globalShadow = MAP_GLOBAL_SHADOW[mapName] == true
+    Lighting.Ambient = Color3.fromRGB(195, 195, 195)
+    Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
 
-    Lighting.GlobalShadows = globalShadow
+    Lighting.GlobalShadows = currentGlobalShadowState
 
-    cfg.LIGHTS(mapInstance)
+    cfg.APPLY_LIGHTS(cfg.FORCA_LUZ)
 
-    applyShadows(shadow, mapInstance)
-
-    task.spawn(applyCeilingShadows)
+    for _, obj in ipairs(Workspace:GetDescendants()) do
+        if obj:IsA("BasePart") then
+            applyPartShadow(obj)
+        end
+    end
 end
 
 local function checkAndApply()
@@ -389,47 +346,29 @@ local function checkAndApply()
 
     if not inst then return end
 
-    if inst ~= currentMapInstance or mapName ~= currentMap then
+    if inst ~= currentMapInstance then
         currentMapInstance = inst
-        currentMap = mapName
-
-        applyMapPreset(mapName, inst)
+        applyMapPreset(mapName)
     end
 end
 
-checkAndApply()
-
 Workspace.DescendantAdded:Connect(function(obj)
-    if not currentMapInstance then return end
-    if not obj:IsDescendantOf(currentMapInstance) then return end
+    if not currentMap then return end
 
-    local cfg = MAP_PRESETS[currentMap]
-    if not cfg then return end
+    if obj:IsA("BasePart") then
+        applyPartShadow(obj)
+    elseif obj:IsA("Light") then
+        local cfg = MAP_PRESETS[currentMap]
+        if cfg then
+            local FORCA_LUZ = cfg.FORCA_LUZ
 
-    if obj:IsA("Light") then
-        cfg.LIGHTS(currentMapInstance)
-
-    elseif obj:IsA("BasePart") then
-        local size = obj.Size
-        local shadow = MAP_SHADOW[currentMap] == true
-
-        if shadow and not (
-            size.X >= 80 or
-            size.Y >= 80 or
-            size.Z >= 80
-        ) then
-            obj.CastShadow = true
-        else
-            obj.CastShadow = false
+            if FORCA_LUZ <= 0 then
+                obj.Enabled = false
+            else
+                obj.Enabled = true
+                obj.Brightness = FORCA_LUZ
+            end
         end
-    end
-end)
-
-player.CharacterAdded:Connect(function()
-    task.wait(1)
-
-    if currentMap then
-        task.spawn(applyCeilingShadows)
     end
 end)
 
@@ -439,16 +378,22 @@ task.spawn(function()
 
         checkAndApply()
 
-        if Lighting.ClockTime ~= 14 then
-            Lighting.ClockTime = 14
-        end
-
         if currentMap then
-            local globalShadow = MAP_GLOBAL_SHADOW[currentMap] == true
+            Lighting.ClockTime = 14
+            Lighting.Ambient = Color3.fromRGB(195, 195, 195)
+            Lighting.OutdoorAmbient = Color3.fromRGB(100, 100, 100)
 
-            if Lighting.GlobalShadows ~= globalShadow then
-                Lighting.GlobalShadows = globalShadow
+            if Lighting.GlobalShadows ~= currentGlobalShadowState then
+                Lighting.GlobalShadows = currentGlobalShadowState
+            end
+
+            for _, obj in ipairs(Workspace:GetDescendants()) do
+                if obj:IsA("BasePart") then
+                    applyPartShadow(obj)
+                end
             end
         end
     end
 end)
+
+checkAndApply()
