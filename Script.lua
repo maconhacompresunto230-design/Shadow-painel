@@ -1,8 +1,6 @@
 local Lighting = game:GetService("Lighting")
 local Workspace = game:GetService("Workspace")
 
-local AMBIENT = Color3.fromRGB(195, 195, 195)
-local OUTDOOR_AMBIENT = Color3.fromRGB(100, 100, 100)
 local CLOCK_TIME = 14
 
 local MAP_PRESETS = {
@@ -25,9 +23,9 @@ local MAP_SHADOW = {
     ["Biolab"] = true,
     ["Factory"] = true,
     ["Hospital 3"] = true,
-    ["Hotel 2"] = false,
+    ["Hotel 2"] = true,
     ["House 2"] = true,
-    ["Mansion 2"] = false,
+    ["Mansion 2"] = true,
     ["Mil Base"] = true,
     ["Office 3"] = true,
     ["Police Station"] = true,
@@ -36,7 +34,7 @@ local MAP_SHADOW = {
 }
 
 local MAP_GLOBALSHADOW = {
-    ["Bank 2"] = false,
+    ["Bank 2"] = true,
     ["Biolab"] = true,
     ["Factory"] = true,
     ["Hospital 3"] = false,
@@ -58,10 +56,10 @@ local MAP_LIGHTS = {
     ["Hotel 2"] = true,
     ["House 2"] = false,
     ["Mansion 2"] = false,
-    ["Mil Base"] = true,
+    ["Mil Base"] = false,
     ["Office 3"] = false,
     ["Police Station"] = false,
-    ["Research Facility"] = true,
+    ["Research Facility"] = false,
     ["Workplace"] = false,
 }
 
@@ -84,8 +82,6 @@ pcall(function()
     Lighting.Technology = Enum.Technology.Voxel
 end)
 
-Lighting.Ambient = AMBIENT
-Lighting.OutdoorAmbient = OUTDOOR_AMBIENT
 Lighting.ClockTime = CLOCK_TIME
 
 local ORIGINAL_BRIGHTNESS = Lighting.Brightness
@@ -173,9 +169,7 @@ local function applySun()
     Lighting.ClockTime = CLOCK_TIME
     Lighting.GeographicLatitude = ((sunY / 100) * 160) - 80
     Lighting.Brightness = ORIGINAL_BRIGHTNESS * (sunBrightness / 100)
-    Lighting.Ambient = AMBIENT
-    Lighting.OutdoorAmbient = OUTDOOR_AMBIENT
-end
+ end
 
 local SHADOW_IGNORE_NAMES = {
     "wall",
